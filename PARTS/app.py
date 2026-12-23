@@ -3,12 +3,20 @@ Store Assistant - Step 4: the chat page
 
 Run from the main folder:  streamlit run PARTS/app.py
 """
+import os
 from datetime import date
 from pathlib import Path
 
 import streamlit as st
+from dotenv import load_dotenv
 
-from step3_agent import ask
+# Without a key the agent can't start, so say it clearly and stop here
+load_dotenv()
+if not os.getenv("GEMINI_API_KEY"):
+    st.error("The assistant is not configured: GEMINI_API_KEY is missing.")
+    st.stop()
+
+from step3_agent import ask  # noqa: E402
 
 MAX_QUESTIONS = 10  # for each visitor
 MAX_PER_DAY = 200  # for all visitors together
