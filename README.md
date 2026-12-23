@@ -66,7 +66,7 @@ This is a small test, and I adjusted the project while looking at these question
 - It has only 5 short texts and 5 products.
 - It works in English only.
 - The page shows the old messages, but the AI answers each question alone. It doesn't understand "Can I return it?" after a question about a mug.
-- The limit of 10 questions restarts when the page is refreshed, so it needs a stronger limit before a public launch.
+- Limits protect the API key: 10 questions per visit and 200 per day for everyone. The daily counter restarts if the app restarts.
 
 ## How to run
 
