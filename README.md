@@ -2,7 +2,9 @@
 
 An AI assistant that answers customers of a small store. It finds the right information, writes a short answer, and says "I don't have this information" when it doesn't know.
 
-This is a study project. All store data is fictional.
+This is a study project. Pequi Gifts, the store, is fictional, and so is all its data.
+
+![The chat page of the Pequi Gifts assistant](assets/screenshot.png)
 
 ## The problem
 
@@ -30,6 +32,7 @@ I built it in steps:
 | `PARTS/step2_semantic_search.py` | Search by meaning (embeddings) |
 | `PARTS/step2b_rag.py` | RAG: search, then Gemini writes the answer with its source |
 | `PARTS/step3_agent.py` | Agent that chooses between the database and the texts |
+| `PARTS/app.py` | Chat page (Streamlit) that shows where each answer came from |
 
 ## Example
 
@@ -61,7 +64,9 @@ This is a small test, and I adjusted the project while looking at these question
 
 - In the example above, the mugs are custom products, but the store text doesn't say if custom products can be returned. The assistant says "yes". In a real project, I would ask the store owner before launch.
 - It has only 5 short texts and 5 products.
-- It works in English only and doesn't remember the conversation.
+- It works in English only.
+- The page shows the old messages, but the AI answers each question alone. It doesn't understand "Can I return it?" after a question about a mug.
+- The limit of 10 questions restarts when the page is refreshed, so it needs a stronger limit before a public launch.
 
 ## How to run
 
@@ -83,7 +88,13 @@ Create a file called `.env` in the main folder:
 GEMINI_API_KEY=your_key
 ```
 
-Then run:
+Open the chat page:
+
+```
+streamlit run PARTS/app.py
+```
+
+Or run the agent in the terminal:
 
 ```
 python PARTS/step3_agent.py
@@ -94,12 +105,12 @@ Steps 1 and 2 don't need a key. The first run of step 2 downloads a free model o
 ## Next steps
 
 - A tool for questions like "What can I buy with 50 reais?"
-- A Streamlit interface
+- Deploy to the cloud
 - A bigger test with new questions, plus speed and cost
 
 ## Tools
 
-Python, SQL (SQLite), scikit-learn, FastEmbed, Gemini API
+Python, SQL (SQLite), scikit-learn, FastEmbed, Gemini API, Streamlit
 
 ## Author
 

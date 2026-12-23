@@ -1,0 +1,11 @@
+[theme]
+base = "light"
+primaryColor = "#1E6B45"
+backgroundColor = "#F4F8EC"
+secondaryBackgroundColor = "#E3EDD3"
+textColor = "#17352A"
+baseRadius = "large"
+font = "'Nunito':https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap, sans-serif"
+
+[browser]
+gatherUsageStats = false

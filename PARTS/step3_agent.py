@@ -24,7 +24,8 @@ client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 MODEL = "gemini-3.5-flash-lite"
 
 # 1. DATABASE: a small one, in memory. It is created again on every run.
-db = sqlite3.connect(":memory:")
+# check_same_thread=False: the chat page can ask from a different thread
+db = sqlite3.connect(":memory:", check_same_thread=False)
 db.execute("CREATE TABLE products (name TEXT, price REAL, stock INTEGER)")
 db.executemany(
     "INSERT INTO products VALUES (?, ?, ?)",
@@ -94,7 +95,8 @@ Answer in one to three short sentences."""
 
 
 # 4. AGENT LOOP: the LLM asks for a tool, we run it, we send the result back
-def ask(question, max_turns=5):
+def ask(question, max_turns=5, tools_used=None):
+    """Answer a question. If you pass a list in tools_used, the tool names go into it."""
     message, previous_id = question, None
     for _ in range(max_turns):
         options = {"previous_interaction_id": previous_id} if previous_id else {}
@@ -112,6 +114,8 @@ def ask(question, max_turns=5):
         message = []
         for call in calls:
             print(f"   [tool] {call.name}({call.arguments})")
+            if tools_used is not None:
+                tools_used.append(call.name)
             result = TOOLS[call.name](**call.arguments)
             message.append(
                 {
