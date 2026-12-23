@@ -1,0 +1,5 @@
+fastembed
+google-genai
+numpy
+python-dotenv
+scikit-learn
