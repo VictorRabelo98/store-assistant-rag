@@ -11,13 +11,14 @@ After that it runs on your computer. No API key. All store data is fictional.
 import numpy as np
 from fastembed import TextEmbedding
 
-# 1. DOCUMENTS: same chunks as step 1
+# 1. DOCUMENTS: the chunks from step 1, plus the location
 CHUNKS = [
     {"source": "delivery.md", "text": "We deliver orders in Brasilia from Monday to Saturday. Delivery takes up to two days."},
     {"source": "returns.md", "text": "You can return a product within 7 days. Keep the box and the receipt to get a refund."},
     {"source": "payment.md", "text": "We accept Pix, credit card and debit card. You can pay in three installments."},
     {"source": "hours.md", "text": "The store opens at 9 am and closes at 6 pm. We are closed on Sunday."},
     {"source": "custom.md", "text": "We make custom gifts with your name or photo. Custom items need five days to be ready."},
+    {"source": "location.md", "text": "The store is in Asa Norte, Brasilia, Brazil. We are a small gift shop."},
 ]
 
 # 2. MODEL: it turns a text into a list of 384 numbers (an "embedding")
@@ -44,7 +45,7 @@ def search(question):
     return CHUNKS[best], float(scores[best]), bool(scores[best] >= MIN_SCORE)
 
 
-# 5. TEST: step 1 questions plus six harder ones (None = should say "I don't know")
+# 5. TEST: step 1 questions plus seven new ones (None = should say "I don't know")
 TESTS = [
     ("Can I return a product?", "returns.md"),
     ("Do you accept Pix?", "payment.md"),
@@ -61,6 +62,7 @@ TESTS = [
     ("Can I pay with Bitcoin?", "payment.md"),
     ("Do you deliver on Sunday?", "delivery.md"),
     ("Are you open at 8 pm?", "hours.md"),
+    ("Where is the store?", "location.md"),
 ]
 
 if __name__ == "__main__":

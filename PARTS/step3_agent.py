@@ -73,7 +73,7 @@ TOOL_DESCRIPTIONS = [
     {
         "type": "function",
         "name": "search_store_info",
-        "description": "Search the store rules: delivery, returns, payment, opening hours, custom items.",
+        "description": "Search the store rules: delivery, returns, payment, opening hours, custom items, store location.",
         "parameters": {
             "type": "object",
             "properties": {

@@ -63,7 +63,7 @@ This is a small test, and I adjusted the project while looking at these question
 ## Limitations
 
 - In the example above, the mugs are custom products, but the store text doesn't say if custom products can be returned. The assistant says "yes". In a real project, I would ask the store owner before launch.
-- It has only 5 short texts and 5 products.
+- It has only 6 short texts and 5 products.
 - It works in English only.
 - The page shows the old messages, but the AI answers each question alone. It doesn't understand "Can I return it?" after a question about a mug.
 - Limits protect the API key: 10 questions per visit and 200 per day for everyone. The daily counter restarts if the app restarts.
