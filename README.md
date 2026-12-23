@@ -1,5 +1,7 @@
 # Store Assistant: RAG and AI agent
 
+**[Try it online](https://store-assistant-rag.streamlit.app/)** (if the app is asleep, wake it up and wait a minute)
+
 An AI assistant that answers customers of a small store. It finds the right information, writes a short answer, and says "I don't have this information" when it doesn't know.
 
 This is a study project. Pequi Gifts, the store, is fictional, and so is all its data.
@@ -50,7 +52,7 @@ Assistant: Custom photo mugs are R$ 45.00 (with 12 in stock) and custom name mug
 | Version | Test | Correct |
 |---|---|---|
 | Search by words | 8 questions | 6 |
-| Search by meaning | 14 questions, including harder ones | 14 |
+| Search by meaning | 15 questions, including harder ones | 15 |
 
 This is a small test, and I adjusted the project while looking at these questions. It shows that the idea works, not that it is always right.
 
@@ -59,6 +61,8 @@ This is a small test, and I adjusted the project while looking at these question
 - **Words are not meaning.** "How can I get my money back?" failed in the first version because the text says "refund". Embeddings fixed it.
 - **A similar text is not always an answer.** "Can I pay with Bitcoin?" scored 0.45, higher than the refund question (0.41). No score limit can separate them, so the model has to read the text.
 - **The prompt can be the problem.** The assistant refused "Do you deliver on Sunday?" even with the right text. The search was correct, so I changed the rules in the prompt and tested everything again.
+- **New content can change old results.** When I added the store location, all the tests passed, but the score of one question that should be rejected went from 0.12 to 0.26, close to the limit of 0.30. So I run the tests after every change.
+- **The cloud is a different environment.** The app worked on my computer but was blank online, because the API key wasn't configured there. Now it shows a clear message.
 
 ## Limitations
 
@@ -105,7 +109,7 @@ Steps 1 and 2 don't need a key. The first run of step 2 downloads a free model o
 ## Next steps
 
 - A tool for questions like "What can I buy with 50 reais?"
-- Deploy to the cloud
+- Memory for the AI, so it understands follow-up questions
 - A bigger test with new questions, plus speed and cost
 
 ## Tools
